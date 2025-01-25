@@ -35,9 +35,26 @@
 <div class="path-format-mintcampus">
     <div class="path-format-mintcampus ui raised segment">
         <div>
+            <div class="ratings">
+            {{#ratings}}
+            <div class="rating-item">
+            <p>
+                <strong>{{firstname}} {{lastname}}</strong>
+                : <span class="ui label">{{rating}}</span>
+                <i class="fa fa-trash delete-rating float-right" data-ratingid="{{id}}" title="Delete Rating" data-action="deleterating"></i>
+            </p>
+            <p class="timestamp">{{timemodified}}</p>
+            </div>
+            <hr>
+            {{/ratings}}
+            </div>
+            {{^ratings}}
+            {{/ratings}}
+            {{#completionstatus}} {{completionstatus}} {{completed}}{{/completionstatus}}
+            {{^completionstatus}} {{completionstatus}} {{completed}} {{/completionstatus}}
             <h3 class="rating-heading">{{header}}</h3>
             <p>{{title}}</p>
-            {{> format_mintcampus/questionts  }}
+            {{> format_mintcampus/questionts }}
             <em>{{description}}</em>
             <p></p>
             <div class="ui form">

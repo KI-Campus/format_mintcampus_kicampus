@@ -1086,12 +1086,13 @@ function format_mintcampus_coursevideo_filemanager($courseid) {
 function format_mintcampus_get_image($context) {
     global $COURSE;
     $fileitemid = format_mintcampus_courseimage_filemanager($COURSE->id);
+
     $fs = get_file_storage();
     $files = $fs->get_area_files($context->id, 'format_mintcampus', 'mintcampuscourseimage_filearea', $fileitemid);
     if ($files) {
         foreach ($files as $file) {
             $url = moodle_url::make_pluginfile_url($context->id, 'format_mintcampus', 'mintcampuscourseimage_filearea', $fileitemid, $file->get_filepath(),
-                $file->get_filename(), false);
+            $file->get_filename(), false);
         }
         return $url;
     } else {
@@ -1116,4 +1117,3 @@ function format_mintcampus_courseimage_filemanager($courseid) {
     }
     return $itemid;
 }
-

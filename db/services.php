@@ -81,6 +81,15 @@ $functions = array(
         'ajax'          => true,
         'capabilities'  => '',
         'services'      => array(MOODLE_OFFICIAL_MOBILE_SERVICE)
-    )
+    ),
+    'format_mintcampus_delete_rating' => [
+        'classname'   => 'format_mintcampus_external',
+        'methodname'  => 'delete_rating',
+        'classpath'   => 'course/format/mintcampus/externallib.php',
+        'description' => 'Delete a rating from the database.',
+        'type'        => 'write',
+        'ajax'        => true,
+        'capabilities'=> 'moodle/course:manageactivities',
+    ]
     );
 

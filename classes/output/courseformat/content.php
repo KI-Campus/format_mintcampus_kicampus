@@ -499,7 +499,7 @@ class content extends content_base {
         $options->overflowdiv = false;
 
         $summary = format_text($course->summary, $course->summaryformat,$options);
-        $summary = strip_tags($summary, '<br> <p>');
+        $summary = strip_tags($summary, '<br> <p> <strong> <ol> <li> <ul>');
 
         if (!empty($summary) && $summary != "") {
             $data = \html_writer::div($summary,'sectionsummary', array('id' => 'flexaccordcoursesummary-0'));
@@ -604,7 +604,7 @@ class content extends content_base {
      * @return array data context for a mustache template
      */
     protected function export_initial_section(\renderer_base $output, $settings, $coursecontext) {
-        global $PAGE;
+        global $PAGE, $DB;
 
         $format = $this->format;
         $course = $format->get_course();
@@ -620,17 +620,84 @@ class content extends content_base {
         $generatedimageuri = false;
         if($videomoodleurl = format_mintcampus_get_video($coursecontext)){
             $coursevideoimage = $mediamanager->embed_url($videomoodleurl, 'Course video', 0, 0, $embedoptions);
-        }elseif ($imagemoodleurl = format_mintcampus_get_image($coursecontext)){
+        } else if ($imagemoodleurl = format_mintcampus_get_image($coursecontext)){
             $coursevideoimage = resourcelib_embed_image($imagemoodleurl->out(), 'Course image');
         }else{
             $generatedimageuri = true;
             $coursevideoimage = $this->get_dummy_image_for_id($course->id);
         }
-
         $section=$sections[0];
         // Generate section list
 
-        $courserating = \html_writer::tag('i','',['id'=>'mintcampusrating','class'=>'fa fa-star-half-o fa-3','aria-hidden'=>'true']);
+//        $courserating = \html_writer::tag('i','',['id'=>'mintcampusrating','class'=>'fa fa-star-half-o fa-3','aria-hidden'=>'true']);
+        $courserating = '';
+        $starsnum = 5;
+        $rating = $DB->get_record_sql(
+            "SELECT
+                    courseid,
+                    COUNT(courseid) as reviewsnum,
+                    AVG(rating) AS score
+                FROM {format_mintcampus_ratings}
+                WHERE courseid = :courseid
+                GROUP BY courseid",
+            array('courseid' => $course->id)
+        );
+
+        if ($rating) {
+            $courserating = $rating->score;
+            $reviews = $rating->reviewsnum;
+                    // Localize the rating (replace the decimal point with a comma)
+        $loccourserating = str_replace('.', ',', number_format($courserating, 1));
+
+        // Initialize variables for star count
+        $fullstars = floor($courserating);  // Number of full stars
+        $halfstars = ($courserating - $fullstars >= 0.5) ? 1 : 0;  // Half star if decimal >= 0.5
+        $emptystars = $starsnum - ($fullstars + $halfstars);  // Remaining stars will be empty
+
+        // Start rendering the stars
+        $starsoutput = '';
+        for ($i = 0; $i < $fullstars; $i++) {
+            $starsoutput .= \html_writer::tag('i', '', ['id' => 'mintcampusrating', 'class' => 'fa fa-star fa-3', 'aria-hidden' => 'true']);
+        }
+
+        if ($halfstars) {
+            $starsoutput .= \html_writer::tag('i', '', ['id' => 'mintcampusrating', 'class' => 'fa fa-star-half-o fa-3', 'aria-hidden' => 'true']);
+        }
+
+        for ($i = 0; $i < $emptystars; $i++) {
+            $starsoutput .= \html_writer::tag('i', '', ['id' => 'mintcampusrating', 'class' => 'fa fa-star-o fa-3', 'aria-hidden' => 'true']);
+        }
+
+        $courserating = '<div class="rating-container">
+        <div class="rating-number">' . $loccourserating . '
+        </div>
+        <div>
+        <div class="stars">
+            ' . $starsoutput . '
+        </div>
+        <div class="review-text">
+            Aus '. $reviews . ' Bewertungen
+        </div>
+    </div> </div>';
+        } else {
+            for ($i = 0; $i < 5; $i++) {
+                $starsoutput .= \html_writer::tag('i', '', ['id' => 'mintcampusrating', 'class' => 'fa fa-star-o fa-3', 'aria-hidden' => 'true']);
+            }
+
+
+            $courserating = '<div class="rating-container">
+                <div class="rating-number">
+                </div>
+                <div>
+                <div class="stars">
+                    ' . $starsoutput . '
+                </div>
+                <div class="review-text">
+                    Aus '. 0 . ' Bewertungen
+                </div>
+                </div> </div>';
+        }
+
 
         $data = (object)[
             'num' => $section->section ?? '0',
@@ -841,12 +908,16 @@ class content extends content_base {
 
         if(!$continuecourse =  $this->get_continue_course_activity_link($course)){
             if($startcourseurl = $this->get_section_activity_link(1,$course)){
-                $startcourse =
-                    \html_writer::div(
-                        get_string('startcourse', 'format_mintcampus'),
-                        '',
-                        ['id'=>'mintcampusstartcourse']
-                    );
+                $startcourse =\html_writer::link(
+                    $startcourseurl,
+                    get_string('startcourse', 'format_mintcampus'),
+                    [
+                        'id'=>'mintcampusstartcourse',
+                        'aria-label' => get_string('startcourse', 'format_mintcampus') . ' Button',
+                        'tabindex' => '0',
+                        'class' => 'aabtn'
+                    ]
+                );
             }else{
                 $startcourseurl = false;
                 $startcourse = '';
@@ -862,12 +933,16 @@ class content extends content_base {
                 $data->coursecompleted = true;
             }else{
                 $startcourseurl = $continuecourse;
-                $startcourse =
-                    \html_writer::div(
-                        get_string('continuecourse', 'format_mintcampus'),
-                        '',
-                        ['id'=>'mintcampusstartcourse']
-                    );
+                $startcourse = \html_writer::link(
+                    $startcourseurl,
+                    get_string('continuecourse', 'format_mintcampus'),
+                    [
+                        'id'=>'mintcampusstartcourse',
+                        'aria-label' => get_string('continuecourse', 'format_mintcampus') . ' Button',
+                        'tabindex' => '0',
+                        'class' => 'aabtn'
+                    ]
+                );
             }
         }
 

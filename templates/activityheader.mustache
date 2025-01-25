@@ -59,6 +59,11 @@
         color: darkgoldenrod;
     }
 
+    #mintcampuscourserating > :last-child {
+        display: flex;
+        align-items: center;
+    }
+
     .ratingtitle {
         margin-right: 0.5rem;
         font-weight: bold;
@@ -69,9 +74,10 @@
 </style>
 <div class="container">
     <div class="row">
-        <div id="mintcampuscourserating" data-id="{{courseid}}" class="col align-self-end" onclick="location.href='#';" style="cursor: pointer;display: flex;">
-            <div class="ratingtitle">{{#str}} ratecourse, format_mintcampus {{/str}}</div><div>{{{courserating}}}</div>
-        </div>
+        <a id="mintcampuscourserating" data-id="{{courseid}}" class="col align-self-end aabtn" href="#" style="cursor: pointer;display: flex;text-decoration: none;">
+            <div class="ratingtitle">{{#str}} ratecourse, format_mintcampus {{/str}}</div>
+            <div>{{{courserating}}}</div>
+        </a>
     </div>
     <div class="row justify-content-between">
         <div class="col-sm-4">

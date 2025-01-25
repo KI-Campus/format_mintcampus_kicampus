@@ -156,7 +156,12 @@ class format_mintcampus_external extends external_api {
         $coursecompletion = format_mintcampus_section_completion_graphic(false, $course);
         $sectioncompletion = format_mintcampus_section_completion_graphic($sections[$sectionnum], $course);
 
-        $courserating = \html_writer::tag('i','',['id'=>'mintcampusrating','class'=>'fa fa-star-half-o fa-3','aria-hidden'=>'true']);
+//        $courserating = \html_writer::tag('i','',['id'=>'mintcampusrating','class'=>'fa fa-star-half-o fa-3','aria-hidden'=>'true']);
+        $courserating = '';
+        $starsnum = 5;
+        for($i = 0; $i < $starsnum; $i++) {
+            $courserating .= \html_writer::tag('i','',['id'=>'mintcampusrating','class'=>'fa fa-star-o fa-3','aria-hidden'=>'true']);
+        }
 
         $headerdata = [
             'activitynavigation'=>$activitynavigation,
@@ -224,7 +229,8 @@ class format_mintcampus_external extends external_api {
      * @throws invalid_parameter_exception
      */
     public static function add_rating($courseid, $rating) {
-        global $DB,$USER;
+        global $DB,$USER, $CFG;
+
         $params = array(
             'courseid' => $courseid,
             'rating' => $rating
@@ -235,7 +241,6 @@ class format_mintcampus_external extends external_api {
 
         $courseid = $params['courseid'];
         $rating = $params['rating'];
-
 
         if($ratingprompts=$DB->get_record('format_mintcampus_ratings',['courseid'=>$courseid, 'userid'=>$USER->id])){
             $ratingprompts->rating=$rating;
@@ -356,13 +361,13 @@ class format_mintcampus_external extends external_api {
      * @throws invalid_parameter_exception
      */
     public static function get_rating($courseid) {
-        global $DB,$USER,$OUTPUT,$PAGE;
+        global $DB,$USER,$OUTPUT,$PAGE, $CFG;
         $params = array(
             'courseid' => $courseid,
         );
+        $userid = $USER->id;
         // Validate and normalize parameters.
         $params = self::validate_parameters(self::get_rating_parameters(), $params);
-
         $courseid = $params['courseid'];
 
         // Validate context.
@@ -370,6 +375,25 @@ class format_mintcampus_external extends external_api {
         self::validate_context($context);
 
         $PAGE->set_context(\context_system::instance());
+        require_once($CFG->libdir . '/completionlib.php');
+        $completion = new \completion_info(get_course($courseid));
+        $activities = $completion->get_activities();
+        $hascompleted = false;
+
+        foreach ($activities as $cm) {
+            $data = $completion->get_data($cm, true, $USER->id);
+            if ($data->completionstate == COMPLETION_COMPLETE || $data->completionstate == COMPLETION_COMPLETE_PASS) {
+                $hascompleted = true;
+                break;
+            }
+        }
+        $completed = $hascompleted ? '' : '';
+
+        $context = \context_course::instance($courseid);
+        $ratings = [];
+        if (has_capability('moodle/course:manage', $context, $userid) || is_siteadmin()) {
+            $ratings = get_course_ratings_with_comments($courseid);
+        }
 
         $data = [
             'header' => get_string('courserating','format_mintcampus'),
@@ -377,7 +401,10 @@ class format_mintcampus_external extends external_api {
             'question' => get_string('courseratingquestion','format_mintcampus'),
             'title'=> '',
             'comment' => get_string('courseratingcomment','format_mintcampus'),
-            'placeholder' => get_string('placeholder','format_mintcampus')
+            'placeholder' => get_string('placeholder','format_mintcampus'),
+            'completionstatus' => \core_completion_external::get_course_completion_status($courseid, $USER->id)['completed'] ? 1 : null,
+            'completed' => $completed,
+            'ratings' => $ratings
         ];
 
         if($rating = $DB->get_record('format_mintcampus_ratings',['courseid'=>$courseid,'userid'=>$USER->id])){
@@ -531,5 +558,59 @@ class format_mintcampus_external extends external_api {
                 'id' => new external_value(PARAM_INT, 'toggle id',true),
                 'state' => new external_value(PARAM_BOOL, 'State',true)), 'notification message'
         );
+    }
+
+    /**
+     * Returns description of delete_rating parameters.
+     *
+     * @return external_function_parameters
+     * @since Moodle 3.2
+     */
+    public static function delete_rating_parameters() {
+        return new external_function_parameters (
+            array(
+                'ratingid' => new external_value(PARAM_INT, 'The ID of the rating to be deleted.')
+            )
+        );
+    }
+
+    /**
+     * Deletes a rating entry from the database.
+     *
+     * @param int $ratingid The ID of the rating to delete.
+     * @return array Status message of deletion.
+     * @throws dml_exception
+     * @throws invalid_parameter_exception
+     */
+    public static function delete_rating($ratingid) {
+        global $DB;
+
+        // Validate and normalize parameters.
+        $params = self::validate_parameters(self::delete_rating_parameters(), ['ratingid' => $ratingid]);
+
+        $ratingid = $params['ratingid'];
+
+        // Check if the rating exists.
+        if ($DB->record_exists('format_mintcampus_ratings', ['id' => $ratingid])) {
+            $DB->delete_records('format_mintcampus_ratings', ['id' => $ratingid]);
+            $response = ['status' => 'success', 'message' => 'Rating deleted successfully.'];
+        } else {
+            $response = ['status' => 'error', 'message' => 'Rating not found.'];
+        }
+
+        return $response;
+    }
+
+    /**
+     * Returns description of delete_rating result values.
+     *
+     * @return external_single_structure
+     * @since Moodle 3.2
+     */
+    public static function delete_rating_returns() {
+        return new external_single_structure([
+            'status' => new external_value(PARAM_TEXT, 'Status of the delete operation.'),
+            'message' => new external_value(PARAM_TEXT, 'Message describing the operation result.')
+        ]);
     }
 }

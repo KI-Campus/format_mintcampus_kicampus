@@ -124,3 +124,52 @@ function format_mintcampus_section_completion_graphic($section, $course, $activi
     }
     return $markup;
 }
+
+/**
+ * Check if the section completion percentage is greater than 50%.
+ *
+ * @param stdClass $section The course_section entry from DB.
+ * @param stdClass $course the course record from DB.
+ * @return bool true if completion percentage is greater than 50%, otherwise false.
+ */
+function format_mintcampus_section_completion_check_50($section, $course) {
+    if ($course->enablecompletion) {
+        if (list($complete, $total) = format_mintcampus_section_activity_progress($section, $course)) {
+            $percentage = round(($complete / $total) * 100);
+            return $percentage > 50;
+        }
+    }
+    return false;
+}
+
+/**
+ * Get course ratings with comments
+ *
+ * @param int $courseid the course record from DB.
+ * @return array true if completion percentage is greater than 50%, otherwise false.
+ */
+function get_course_ratings_with_comments($courseid = null) {
+    global $DB;
+
+    $sql = "SELECT
+                r.id,
+                r.courseid,
+                r.userid,
+                u.firstname,
+                u.lastname,
+                r.rating,
+                r.timemodified
+            FROM {format_mintcampus_ratings} r
+            JOIN {user} u ON r.userid = u.id";
+            // LEFT JOIN {format_mintcampus_comments} c ON r.userid = c.userid AND r.courseid = c.courseid
+
+    $params = [];
+    if (!empty($courseid)) {
+        $sql .= " WHERE r.courseid = :courseid";
+        $params['courseid'] = $courseid;
+    }
+
+    $sql .= " ORDER BY r.timemodified DESC";
+
+    return array_values($DB->get_records_sql($sql, $params));
+}
