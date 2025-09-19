@@ -167,7 +167,7 @@ $string['close'] = 'Close';
 $string['noactivity'] = 'Please add activity to first section';
 $string['noforumpost'] = 'No post on the forum yet.';
 $string['nocoursesummary'] = 'Please add course summary.';
-$string['nosectionactivity'] = 'Please add activity';
+$string['nosectionactivity'] = 'None, or only hidden activities';
 $string['hidefrommenu'] = 'Hide from menu';
 
 // Exception messages.

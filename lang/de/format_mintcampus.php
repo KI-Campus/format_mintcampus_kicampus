@@ -125,5 +125,5 @@ $string['close'] = 'Schließen';
 $string['noactivity'] = 'Bitte Aktivität für das erste Modul hinzufügen';
 $string['noforumpost'] = 'Noch kein Beitrag im Forum veröffentlicht.';
 $string['nocoursesummary'] = 'Bitte Kursbeschreibung hinzufügen.';
-$string['nosectionactivity'] = 'Bitte Aktivität hinzufügen';
+$string['nosectionactivity'] = 'Keine, oder nur versteckte Aktivitäten';
 $string['hidefrommenu'] = 'Hide from menu';
