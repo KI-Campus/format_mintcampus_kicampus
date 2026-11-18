@@ -64,26 +64,27 @@
 }}
 
 {{#mintcampussections}}
-    <li class="col-sm-6 col-md-4 themintcampus"
+    <li class="themintcampus"
         role="region"
         aria-labelledby="flexaccordsectionname-{{number}}"
         aria-describedby="flexaccordsectionsummary-{{number}}"
     >
-        <a class="flexaccordsectionwrapper flexaccordicon_link"
+        <a class="flexaccordsectionwrapper flexaccordicon_link p-0"
            role="link"
            href="{{#sectionurl}}{{sectionurl}}{{/sectionurl}}{{^sectionurl}}#{{/sectionurl}}"
-        >
-            <div class="sctilegraphic">
+        >   {{#lp}}{{{lp}}}{{/lp}}
+            <div class="flexaccordsectionwrapperwrapper"><div class="sctilegraphic">
                 {{{scgraphic}}}
             </div>
-			<div class="kic-mint-section-image-container">
-				<img class="kic-mint-section-image" src="{{imageuri}}" alt="{{imagealttext}}">
-			</div>
+            <div class="kic-mint-section-image-container">
+                <img class="kic-mint-section-image" src="{{imageuri}}" alt="{{imagealttext}}">
+            </div>
             <div id="flexaccordsection-{{number}}"
                  class="flexaccordicon_title"
             >
                 <div id="flexaccordsectionname-{{number}}" class="icon_content">
-                    <div class="title-part" style="display: none;">{{#str}}module, format_mintcampus{{/str}} {{number}}</div>
+                    {{#lp}}<div class="title-part" style="display: none;">{{lpmodule}}</div>{{/lp}}
+                    {{^lp}}<div class="title-part" style="display: none;">{{#str}}module, format_mintcampus{{/str}} {{number}}</div>{{/lp}}
                     <div class="title-part title-part-main">{{{sectionname}}}</div>
                 </div>
             </div>
@@ -95,6 +96,20 @@
             {{^sectionurl}}
                 <p class="alert alert-info noforumpost">{{#str}}nosectionactivity,format_mintcampus{{/str}}</p>
             {{/sectionurl}}
+	    </div>
         </a>
     </li>
 {{/mintcampussections}}
+
+<style>
+.flexaccordsectionwrapperwrapper {
+  padding:30px;
+}
+
+.flexaccordsectionwrapper img {
+   border-radius: 7px;
+   border-bottom-left-radius: 0px;
+   border-bottom-right-radius: 0px;
+
+}
+</style>
