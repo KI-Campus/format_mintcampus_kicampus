@@ -96,8 +96,6 @@ $string['modulecontent_2'] = 'Course content 2';
 $string['modulecontent_3'] = 'Course content 3';
 
 // Activity header
-$string['coursecompletionbar'] = 'Course completion';
-$string['sectioncompletionbar'] = 'Section completion';
 
 // Modal.
 $string['popup'] = 'Use a popup';

@@ -200,6 +200,12 @@ function xmldb_format_mintcampus_upgrade($oldversion = 0) {
         upgrade_plugin_savepoint(true, 2026120500, 'format', 'mintcampus');
     }
 
+    if ($oldversion < 2026120600) {
+        // Own activity navigation/header removed (it was never visible); Moodle 5.3 linear navigation is used instead.
+        // The version bump drops the old web service definition and purges the caches.
+        upgrade_plugin_savepoint(true, 2026120600, 'format', 'mintcampus');
+    }
+
     // Automatic 'Purge all caches'....
     purge_all_caches();
 

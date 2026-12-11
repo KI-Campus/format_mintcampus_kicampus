@@ -72,12 +72,4 @@ class renderer extends section_renderer {
     public function section_title_without_link($section, $course) {
         return $this->render(course_get_format($course)->inplace_editable_render_section_name($section, false));
     }
-
-    protected function render_format_mintcampus_header(\format_mintcampus_header $testheader) {
-        return \html_writer::tag('div', '', ['id' => 'mintcampusactivityheader']);
-    }
-
-    protected function render_format_mintcampus_footer(\format_mintcampus_footer $testheader) {
-        return \html_writer::tag('div', '', ['id' => 'mintcampusactivityfooter']);
-    }
 }

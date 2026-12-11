@@ -74,8 +74,6 @@ $string['modulecontent_2'] = 'Kursinhalt 2';
 $string['modulecontent_3'] = 'Kursinhalt 3';
 
 // Activity header
-$string['coursecompletionbar'] = 'Lernfortschritt Kurs';
-$string['sectioncompletionbar'] = 'Lernfortschritt Modul';
 
 // Modal.
 $string['popup'] = 'Use a popup';

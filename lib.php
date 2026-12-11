@@ -235,7 +235,7 @@ class format_mintcampus extends core_courseformat\base {
 
         $cmid = optional_param('id', 0, PARAM_INT);
         if ($cmid <> 0) {
-            $PAGE->requires->js_call_amd('format_mintcampus/activitynavigation', 'init', [$cmid]);
+            $PAGE->requires->js_call_amd('format_mintcampus/hide_from_index', 'init', [$COURSE->id]);
         }
 
         // If section is specified in course/view.php, make sure it is expanded in navigation.
@@ -919,48 +919,15 @@ class format_mintcampus extends core_courseformat\base {
     }
 
     /**
-     * Course-specific information to be output immediately above content on any course page
+     * Use the Moodle 5.3 course linear navigation (Previous / Next in the sticky footer of activity pages).
      *
-     * See course_format::course_header() for usage
+     * Third-party formats have to opt in. Has no effect on older Moodle versions.
      *
-     * @return null|renderable null for no output or object with data for plugin renderer
+     * @return bool
      */
-    public function course_content_header() {
-        // TODO navigation, section completion, course completion, rating
-        return new format_mintcampus_header();
+    public static function uses_linear_navigation(): bool {
+        return true;
     }
-
-    /**
-     * Course-specific information to be output immediately below content on any course page
-     *
-     * See course_format::course_header() for usage
-     *
-     * @return null|renderable null for no output or object with data for plugin renderer
-     */
-    public function course_content_footer() {
-        // TODO navigation
-        return new format_mintcampus_footer();
-    }
-}
-
-/**
- * Class storing information to be displayed in course header/footer
- *
- * @package    format_testheaders
- * @copyright  2012 Marina Glancy
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
-class format_mintcampus_header implements renderable {
-}
-
-/**
- * Class storing information to be displayed in course header/footer
- *
- * @package    format_testheaders
- * @copyright  2012 Marina Glancy
- * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- */
-class format_mintcampus_footer implements renderable {
 }
 
 // Transposed from block_html_pluginfile.

@@ -31,7 +31,6 @@ use core\output\inplace_editable;
 use core\output\named_templatable;
 use core_courseformat\base as course_format;
 use core_courseformat\output\local\courseformat_named_templatable;
-use external_api;
 use lang_string;
 use renderable;
 use section_info;
