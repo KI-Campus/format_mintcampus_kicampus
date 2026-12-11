@@ -71,8 +71,11 @@ class section extends \core_courseformat\output\local\content\section {
 
         $summary = new $this->summaryclass($format, $section);
 
+        global $CFG;
         $data = (object)[
             'num' => $section->section ?? '0',
+            // Moodle 5.0+ collapses sections by section id, 4.x by section number.
+            'collapseid' => ($CFG->branch >= 500) ? 'id' . $section->id : ($section->section ?? '0'),
             'id' => $section->id,
             'sectionreturn' => $format->get_sectionnum(),
             'insertafter' => false,

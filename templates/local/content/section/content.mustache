@@ -103,21 +103,6 @@
         {{> core_courseformat/local/content/section/badges }}
     {{/ core_courseformat/local/content/section/badges }}
 </div>
-{{#collapsemenu}}
-<div class="flex-fill d-flex justify-content-end mr-2 align-self-start mt-2">
-    <a
-        id="collapsesections"
-        class="section-collapsemenu"
-        href="#"
-        aria-expanded="true"
-        role="button"
-        data-toggle="toggleall"
-    >
-        <span class="collapseall text-nowrap">{{#str}}collapseall{{/str}}</span>
-        <span class="expandall text-nowrap">{{#str}}expandall{{/str}}</span>
-    </a>
-    </div>
-{{/collapsemenu}}
 {{#controlmenu}}
     {{$ core_courseformat/local/content/section/controlmenu }}
         {{> core_courseformat/local/content/section/controlmenu }}
@@ -144,7 +129,7 @@
     </div>
 </div>
 {{/mintcampusimage}}
-<div id="coursecontentcollapse{{num}}"
+<div id="coursecontentcollapse{{collapseid}}"
     class="content {{^iscoursedisplaymultipage}}
         {{^sitehome}}course-content-item-content collapse {{^contentcollapsed}}show{{/contentcollapsed}}{{/sitehome}}
     {{/iscoursedisplaymultipage}}">

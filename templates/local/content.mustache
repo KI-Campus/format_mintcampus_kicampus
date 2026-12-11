@@ -228,7 +228,7 @@
     {{/coursesettings}}
 </div>
 {{#js}}
-require(['format_mintcampus/local/content'], function(component) {
-    component.init('{{uniqid}}-course-format', {}, {{sectionreturn}});
+require(['core_courseformat/local/content'], function(component) {
+    component.init('{{uniqid}}-course-format', {}, {{sectionreturn}}, {{pagesectionid}});
 });
 {{/js}}

@@ -75,6 +75,7 @@ class content extends content_base {
             'title' => $format->page_title(),
             'format' => $format->get_format(),
             'sectionreturn' => 0,
+            'pagesectionid' => $format->get_sectionid() ?? 'null',
             'editing' => $editing,
         ];
 

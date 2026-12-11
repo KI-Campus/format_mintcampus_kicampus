@@ -29,13 +29,6 @@
     padding-right: 0;
 }
 
-@media (min-width: 768px) {
-    .pagelayout-standard.format-mintcampus #page.drawers .main-inner,
-    body.limitedwidth.format-mintcampus #page.drawers .main-inner {
-        max-width: 960px;
-    }
-}
-
 .format-mintcampus .course-content .sectionsummary ul {
     padding-left: 1rem;
 }
@@ -661,4 +654,9 @@
     overflow: visible;
     margin-left: 1rem;
     margin-right: 1rem;
+}
+
+/* Section 0 (intro) is not listed in the course index. */
+.format-mintcampus #courseindex .courseindex-section[data-number="0"] {
+    display: none;
 }

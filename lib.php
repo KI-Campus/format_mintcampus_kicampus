@@ -233,11 +233,6 @@ class format_mintcampus extends core_courseformat\base {
     public function extend_course_navigation($navigation, navigation_node $node) {
         global $PAGE, $COURSE;
 
-        $cmid = optional_param('id', 0, PARAM_INT);
-        if ($cmid <> 0) {
-            $PAGE->requires->js_call_amd('format_mintcampus/hide_from_index', 'init', [$COURSE->id]);
-        }
-
         // If section is specified in course/view.php, make sure it is expanded in navigation.
         if ($navigation->includesectionnum === false) {
             $selectedsection = optional_param('section', null, PARAM_INT);
@@ -315,7 +310,7 @@ class format_mintcampus extends core_courseformat\base {
             $courseconfig = get_config('moodlecourse');
             $courseid = $this->get_courseid();
             if ($courseid == 1) { // New course.
-                $defaultnumsections = $courseconfig->numsections;
+                $defaultnumsections = $courseconfig->numsections ?? 4;
             } else { // Existing course that may not have 'numsections' - see get_last_section().
                 global $DB;
                 $defaultnumsections = $DB->get_field_sql('SELECT max(section) from {course_sections}
@@ -345,7 +340,7 @@ class format_mintcampus extends core_courseformat\base {
                 $courseconfig = get_config('moodlecourse');
             }
             $sectionmenu = [];
-            for ($i = 0; $i <= $courseconfig->maxsections; $i++) {
+            for ($i = 0; $i <= ($courseconfig->maxsections ?? 52); $i++) {
                 $sectionmenu[$i] = "$i";
             }
             $courseformatoptionsedit = [
@@ -432,7 +427,7 @@ class format_mintcampus extends core_courseformat\base {
            defaults page.  This is so that the number of sections is not reduced leaving unintended orphaned
            activities / resources. */
         if (!$forsection) {
-            $maxsections = get_config('moodlecourse', 'maxsections');
+            $maxsections = get_config('moodlecourse', 'maxsections') ?: 52;
             $numsections = $mform->getElementValue('numsections');
             $numsections = $numsections[0];
             if ($numsections > $maxsections) {

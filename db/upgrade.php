@@ -206,6 +206,17 @@ function xmldb_format_mintcampus_upgrade($oldversion = 0) {
         upgrade_plugin_savepoint(true, 2026120600, 'format', 'mintcampus');
     }
 
+    if ($oldversion < 2026120700) {
+        // Course index / editor aligned with Moodle 5.x: core state classes and JS component are used, section 0 is
+        // hidden from the index with CSS. The upgrade purges the caches (templates, JS).
+        upgrade_plugin_savepoint(true, 2026120700, 'format', 'mintcampus');
+    }
+
+    if ($oldversion < 2026120800) {
+        // Removed the fixed main content width that overlapped the drawers; the upgrade purges the caches.
+        upgrade_plugin_savepoint(true, 2026120800, 'format', 'mintcampus');
+    }
+
     // Automatic 'Purge all caches'....
     purge_all_caches();
 
