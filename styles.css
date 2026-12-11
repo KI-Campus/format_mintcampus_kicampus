@@ -481,6 +481,7 @@
 .progress-bar-line-top:hover {
     position: relative;
     height: 0.2rem;
+    background-color: var(--mintcampus-progress-color, #8139a3);
 }
 
 .format-mintcampus .progress-bar-line-activities {
@@ -496,8 +497,21 @@
 .format-mintcampus .progress-bar-line-percentage {
     position: absolute;
     right: -1rem;
-    height: 1rem;
-    top: -0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.25rem;
+    padding: 0 0.5rem;
+    line-height: 1;
+    background-color: var(--mintcampus-progress-color, #8139a3);
+    color: var(--mintcampus-progress-text, #ffffff);
+}
+
+.format-mintcampus .progress-bar-line-percentage span {
+    color: inherit;
+    line-height: 1;
 }
 .format-mintcampus .course-content div.accordion-container {
     overflow-anchor: none;

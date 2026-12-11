@@ -15,6 +15,25 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Template context for the progress bar, with the colours from the plugin settings.
+ *
+ * @param int|float $percentage Percentage to show.
+ * @param string|null $activities Completed/total activities text, or null to hide it.
+ * @return array
+ * @package format_mintcampus
+ */
+function format_mintcampus_progressbar_context($percentage, $activities = null): array {
+    $colour = get_config('format_mintcampus', 'progressbarcolour');
+    $textcolour = get_config('format_mintcampus', 'progressbartextcolour');
+    return ['progressbar' => [
+        'percents' => $percentage,
+        'activities' => $activities,
+        'primarycolor' => $colour ?: '#8139a3',
+        'fontcolor' => $textcolour ?: '#ffffff',
+    ]];
+}
+
+/**
  * Calculate the section progress.
  *
  * Adapted from core section_activity_summary() method.
@@ -120,10 +139,10 @@ function format_mintcampus_section_completion_graphic($section, $course, $activi
         if ([$complete, $total] = format_mintcampus_section_activity_progress($section, $course)) {
             $percentage = round(($complete / $total) * 100);
             if ($activitiesstat) {
-                $progressbar = ['progressbar' => ['percents' => $percentage, 'activities' => "{$complete}/{$total}", 'primarycolor' => "#8139a3", 'secondarycolor' => '#d0b5dd', 'fontcolor' => '#ffffff']];
+                $progressbar = format_mintcampus_progressbar_context($percentage, "{$complete}/{$total}");
                 $markup = $OUTPUT->render_from_template('format_mintcampus/progressbar', $progressbar);
             } else {
-                $progressbar = ['progressbar' => ['percents' => $percentage, 'activities' => null, 'primarycolor' => "#8139a3", 'secondarycolor' => '#d0b5dd', 'fontcolor' => '#ffffff']];
+                $progressbar = format_mintcampus_progressbar_context($percentage, null);
                 $markup = $OUTPUT->render_from_template('format_mintcampus/progressbar', $progressbar);
             }
         }

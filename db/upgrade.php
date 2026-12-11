@@ -217,6 +217,11 @@ function xmldb_format_mintcampus_upgrade($oldversion = 0) {
         upgrade_plugin_savepoint(true, 2026120800, 'format', 'mintcampus');
     }
 
+    if ($oldversion < 2026120900) {
+        // Configurable progress bar colours (settings with defaults, nothing to migrate); caches are purged.
+        upgrade_plugin_savepoint(true, 2026120900, 'format', 'mintcampus');
+    }
+
     // Automatic 'Purge all caches'....
     purge_all_caches();
 

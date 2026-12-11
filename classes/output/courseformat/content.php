@@ -430,10 +430,10 @@ class content extends content_base {
             if ([$complete, $total] = $this->section_activity_progress($section, $course)) {
                 $percentage = round(($complete / $total) * 100);
                 if ($activitiesstat) {
-                    $progressbar = ['progressbar' => ['percents' => $percentage, 'activities' => "{$complete}/{$total}", 'primarycolor' => "#8139a3", 'secondarycolor' => '#d0b5dd', 'fontcolor' => '#ffffff']];
+                    $progressbar = format_mintcampus_progressbar_context($percentage, "{$complete}/{$total}");
                     $markup = $output->render_from_template('format_mintcampus/progressbar', $progressbar);
                 } else {
-                    $progressbar = ['progressbar' => ['percents' => $percentage, 'activities' => null, 'primarycolor' => "#8139a3", 'secondarycolor' => '#d0b5dd', 'fontcolor' => '#ffffff']];
+                    $progressbar = format_mintcampus_progressbar_context($percentage, null);
                     $markup = $output->render_from_template('format_mintcampus/progressbar', $progressbar);
                 }
             }

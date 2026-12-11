@@ -48,3 +48,25 @@ if ($ADMIN->fulltree) {
     $page->add(new admin_setting_information('format_mintcampus/formatinformation', '', '', 401));
 }
 $ADMIN->add('format_mintcampus', $page);
+
+// Appearance.
+$page = new admin_settingpage(
+    'format_mintcampus_appearance',
+    get_string('appearance', 'format_mintcampus')
+);
+
+if ($ADMIN->fulltree) {
+    $page->add(new admin_setting_configcolourpicker(
+        'format_mintcampus/progressbarcolour',
+        get_string('progressbarcolour', 'format_mintcampus'),
+        get_string('progressbarcolour_desc', 'format_mintcampus'),
+        '#8139a3'
+    ));
+    $page->add(new admin_setting_configcolourpicker(
+        'format_mintcampus/progressbartextcolour',
+        get_string('progressbartextcolour', 'format_mintcampus'),
+        get_string('progressbartextcolour_desc', 'format_mintcampus'),
+        '#ffffff'
+    ));
+}
+$ADMIN->add('format_mintcampus', $page);

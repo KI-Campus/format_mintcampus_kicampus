@@ -106,6 +106,11 @@ $string['showcompletion'] = 'Show completion';
 
 // Other.
 $string['information'] = 'Information';
+$string['appearance'] = 'Appearance';
+$string['progressbarcolour'] = 'Progress bar colour';
+$string['progressbarcolour_desc'] = 'Colour of the filled part of the section and course progress bars and of the percentage label. The unfilled part stays grey.';
+$string['progressbartextcolour'] = 'Progress bar text colour';
+$string['progressbartextcolour_desc'] = 'Colour of the percentage text inside the progress bar label.';
 $string['informationsettingsdesc'] = 'mintcampus format information';
 $string['sectionchangecoursesettings'] = 'Change the number of sections in the course settings';
 $string['settings'] = 'Settings';

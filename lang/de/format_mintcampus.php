@@ -80,6 +80,11 @@ $string['popup'] = 'Use a popup';
 
 // Other.
 $string['information'] = 'Information';
+$string['appearance'] = 'Erscheinungsbild';
+$string['progressbarcolour'] = 'Farbe des Fortschrittsbalkens';
+$string['progressbarcolour_desc'] = 'Farbe des gefüllten Teils der Fortschrittsbalken (Abschnitte und Kurs) und des Prozent-Labels. Der ungefüllte Teil bleibt grau.';
+$string['progressbartextcolour'] = 'Textfarbe des Fortschrittsbalkens';
+$string['progressbartextcolour_desc'] = 'Farbe des Prozenttextes im Label des Fortschrittsbalkens.';
 $string['informationsettingsdesc'] = 'Mintcampus format information';
 $string['sectionchangecoursesettings'] = 'Change the number of sections in the course settings';
 $string['settings'] = 'Settings';
