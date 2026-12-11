@@ -170,6 +170,17 @@ function xmldb_format_mintcampus_upgrade($oldversion = 0) {
         upgrade_plugin_savepoint(true, 2022072200, 'format', 'mintcampus');
     }
 
+    if ($oldversion < 2026120200) {
+        // The rating, comment and menu item tables were only ever added to install.xml; create them if missing.
+        foreach (['format_mintcampus_ratings', 'format_mintcampus_comments', 'format_mintcampus_menuitem'] as $tablename) {
+            if (!$dbman->table_exists($tablename)) {
+                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', $tablename);
+            }
+        }
+        // The web service definitions changed (access checks, mobile exposure); the version bump refreshes them.
+        upgrade_plugin_savepoint(true, 2026120200, 'format', 'mintcampus');
+    }
+
     // Automatic 'Purge all caches'....
     purge_all_caches();
 

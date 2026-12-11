@@ -183,3 +183,19 @@ $string['reporterror'] = 'Please report error details and the information contai
 
 // Privacy.
 $string['privacy:nop'] = 'The mintcampus format stores lots of settings that pertain to its configuration.  None of the settings are related to a specific user.  It is your responsibilty to ensure that no user data is entered in any of the free text fields.  Setting a setting will result in that action being logged within the core Moodle logging system against the user whom changed it, this is outside of the formats control, please see the core logging system for privacy compliance for this.  When uploading images, you should avoid uploading images with embedded location data (EXIF GPS) included or other such personal data.  It would be possible to extract any location / personal data from the images.  Please examine the code carefully to be sure that it complies with your interpretation of your privacy laws.  I am not a lawyer and my analysis is based on my interpretation.  If you have any doubt then remove the format forthwith.';
+
+$string['privacy:metadata:ratings'] = 'The course rating a user gave.';
+$string['privacy:metadata:ratings:courseid'] = 'The course that was rated.';
+$string['privacy:metadata:ratings:userid'] = 'The user who rated the course.';
+$string['privacy:metadata:ratings:rating'] = 'The rating value.';
+$string['privacy:metadata:ratings:timemodified'] = 'When the rating was last changed.';
+$string['privacy:metadata:comments'] = 'The comment a user left with a course rating.';
+$string['privacy:metadata:comments:courseid'] = 'The course the comment belongs to.';
+$string['privacy:metadata:comments:userid'] = 'The user who wrote the comment.';
+$string['privacy:metadata:comments:submission'] = 'The text of the comment.';
+$string['privacy:metadata:comments:timemodified'] = 'When the comment was last changed.';
+$string['privacy:metadata:menuitem'] = 'Activities that a teacher hid from the course menu.';
+$string['privacy:metadata:menuitem:courseid'] = 'The course the setting belongs to.';
+$string['privacy:metadata:menuitem:userid'] = 'The user who changed the setting.';
+$string['privacy:metadata:menuitem:cmid'] = 'The activity that is hidden from the menu.';
+$string['privacy:metadata:menuitem:timemodified'] = 'When the setting was last changed.';

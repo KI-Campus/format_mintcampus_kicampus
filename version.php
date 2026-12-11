@@ -26,13 +26,13 @@
 defined('MOODLE_INTERNAL') || die();
 
 // Plugin version.
-$plugin->version = 2023121905;
+$plugin->version = 2026120200;
 
 // Required Moodle version.
-$plugin->requires = 2022112800.00; // 4.1 (Build: 20221128).
+$plugin->requires = 2024100700.00; // 4.5 (Build: 20241007).
 
 // Supported Moodle version.
-$plugin->supported = [401, 405];
+$plugin->supported = [405, 503];
 
 // Full name of the plugin.
 $plugin->component = 'format_mintcampus';
@@ -41,4 +41,4 @@ $plugin->component = 'format_mintcampus';
 $plugin->maturity = MATURITY_STABLE;
 
 // User-friendly version number.
-$plugin->release = '401.1.0';
+$plugin->release = '405.1.1';

@@ -21,10 +21,14 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 defined('MOODLE_INTERNAL') || die();
-require_once("$CFG->libdir/externallib.php");
 require_once($CFG->dirroot . '/calendar/lib.php');
 require_once($CFG->dirroot . '/course/format/mintcampus/locallib.php');
 
+use core_external\external_api;
+use core_external\external_function_parameters;
+use core_external\external_multiple_structure;
+use core_external\external_single_structure;
+use core_external\external_value;
 use format_mintcampus\output\courseformat\content as contentclass;
 
 /**
@@ -75,24 +79,17 @@ class format_mintcampus_external extends external_api {
             ];
         }
 
-        // Validate context.
-        $context = context_system::instance();
+        // The cm must exist, and the user must be allowed to access it (enrolment, visibility, availability).
+        [$course, $coursemodule] = get_course_and_cm_from_cmid($cmid);
+        $context = \context_module::instance($coursemodule->id);
         self::validate_context($context);
 
-        $PAGE->set_context(\context_system::instance());
+        $PAGE->set_context($context);
 
-        // $courseformat = course_get_format($course);
-
-        $coursemodule = $DB->get_record('course_modules', ['id' => $cmid]);
-        $courseid = $coursemodule->course;
+        $courseid = $course->id;
         $sectionnum = $DB->get_field('course_sections', 'section', ['id' => $coursemodule->section, 'course' => $courseid]);
+        $activitynavigation = '';
 
-        // Making sure the courseid has any valid value.
-        if ($courseid === null) {
-            $courseid = 1;
-        }
-
-        $course = get_course($courseid);
         // Get a list of all the activities in the course.
         $modules = get_fast_modinfo($courseid)->get_cms();
 
@@ -123,6 +120,10 @@ class format_mintcampus_external extends external_api {
         }
 
 
+        $prevmod = null;
+        $nextmod = null;
+        $modids = [];
+        $position = 0;
         $nummods = count($mods);
 
 
@@ -177,16 +178,14 @@ class format_mintcampus_external extends external_api {
             'activityfooter' => $OUTPUT->render_from_template('format_mintcampus/activityfooter', ['activitynavigation' => $activitynavigation]),
         ];
 
-        if ($DB->get_record('format_mintcampus_menuitem', ['courseid' => $courseid, 'cmid' => $cmid]) && $prevmod) {
-            while ($DB->get_record('format_mintcampus_menuitem', ['courseid' => $courseid, 'cmid' => $prevmod->id]) || $prevmod == null) {
+        if ($prevmod && $DB->record_exists('format_mintcampus_menuitem', ['courseid' => $courseid, 'cmid' => $cmid])) {
+            // Skip back over activities that are hidden from the menu. Stops at the start of the list.
+            $hidden = $DB->get_fieldset_select('format_mintcampus_menuitem', 'cmid', 'courseid = ?', [$courseid]);
+            while ($prevmod !== null && in_array($prevmod->id, $hidden)) {
                 $position--;
-                if ($position > 0) {
-                    $prevmod = $mods[$modids[$position - 1]];
-                } else {
-                    $prevmod = null;
-                }
+                $prevmod = $position > 0 ? $mods[$modids[$position - 1]] : null;
             }
-            $activitydata['previouscm'] = $prevmod <> null ? $prevmod->id : 0;
+            $activitydata['previouscm'] = $prevmod !== null ? $prevmod->id : 0;
         }
 
         return $activitydata;
@@ -214,7 +213,7 @@ class format_mintcampus_external extends external_api {
         return new external_function_parameters(
             [
                 'courseid'        => new external_value(PARAM_INT, 'associated id'),
-                'rating'        => new external_value(PARAM_TEXT, 'user rating'),
+                'rating'        => new external_value(PARAM_INT, 'user rating (1-5)'),
             ]
         );
     }
@@ -240,14 +239,22 @@ class format_mintcampus_external extends external_api {
         $courseid = $params['courseid'];
         $rating = $params['rating'];
 
+        self::validate_context(\context_course::instance($courseid));
+        if ($rating < 1 || $rating > 5) {
+            throw new invalid_parameter_exception('Rating must be between 1 and 5');
+        }
+
         if ($ratingprompts = $DB->get_record('format_mintcampus_ratings', ['courseid' => $courseid, 'userid' => $USER->id])) {
             $ratingprompts->rating = $rating;
             $ratingprompts->timemodified = time();
             $DB->update_record('format_mintcampus_ratings', $ratingprompts);
         } else {
-            $params['userid'] = $USER->id;
-            $params['timemodified'] = time();
-            $DB->insert_record('format_mintcampus_ratings', $params);
+            $DB->insert_record('format_mintcampus_ratings', [
+                'courseid' => $courseid,
+                'rating' => $rating,
+                'userid' => $USER->id,
+                'timemodified' => time(),
+            ]);
         }
 
         $returndata = [
@@ -306,7 +313,9 @@ class format_mintcampus_external extends external_api {
         $params = self::validate_parameters(self::add_comment_parameters(), $params);
 
         $courseid = $params['courseid'];
-        $submission = $params['submission'];
+        $submission = \core_text::substr($params['submission'], 0, 255); // Column is char(255).
+
+        self::validate_context(\context_course::instance($courseid));
 
         if ($ratingprompts = $DB->get_record('format_mintcampus_comments', ['courseid' => $courseid, 'userid' => $USER->id])) {
             $ratingprompts->submission = $submission;
@@ -369,11 +378,10 @@ class format_mintcampus_external extends external_api {
         $params = self::validate_parameters(self::get_rating_parameters(), $params);
         $courseid = $params['courseid'];
 
-        // Validate context.
-        $context = context_system::instance();
+        $context = \context_course::instance($courseid);
         self::validate_context($context);
 
-        $PAGE->set_context(\context_system::instance());
+        $PAGE->set_context($context);
 
         $data = [
             'header' => get_string('courserating', 'format_mintcampus'),
@@ -444,6 +452,7 @@ class format_mintcampus_external extends external_api {
         $returndata = [];
         $courseid = $params['courseid'];
 
+        self::validate_context(\context_course::instance($courseid));
 
         if ($togglesettings = $DB->get_records('format_mintcampus_menuitem', ['courseid' => $courseid])) {
             foreach ($togglesettings as $togglesetting) {
@@ -507,18 +516,33 @@ class format_mintcampus_external extends external_api {
         $cmid = $params['cmid'];
         $state = $params['state'];
 
+        $context = \context_course::instance($courseid);
+        self::validate_context($context);
+        require_capability('moodle/course:manageactivities', $context);
+
+        // The activity must belong to this course.
+        if (!$DB->record_exists('course_modules', ['id' => $cmid, 'course' => $courseid])) {
+            throw new invalid_parameter_exception('Activity does not belong to this course');
+        }
+
+        $id = 0;
         if ($state) {
-            $id = $DB->insert_record('format_mintcampus_menuitem', ['courseid' => $courseid,
-                'cmid' => $cmid,
-                'userid' => $USER->id, 'timemodified' => time()]);
+            $existing = $DB->get_record('format_mintcampus_menuitem', ['courseid' => $courseid, 'cmid' => $cmid],
+                'id', IGNORE_MULTIPLE);
+            if ($existing) {
+                $id = (int)$existing->id;
+            } else {
+                $id = $DB->insert_record('format_mintcampus_menuitem', ['courseid' => $courseid,
+                    'cmid' => $cmid,
+                    'userid' => $USER->id, 'timemodified' => time()]);
+            }
         } else {
-            $state = $DB->delete_records('format_mintcampus_menuitem', ['courseid' => $courseid,
-                'cmid' => $cmid]);
+            $DB->delete_records('format_mintcampus_menuitem', ['courseid' => $courseid, 'cmid' => $cmid]);
         }
 
         $returndata = [
             'id' => $id,
-            'state' => $state,
+            'state' => (bool)$state,
         ];
 
         return $returndata;

@@ -80,6 +80,5 @@ $functions = [
         'type'          => 'write',
         'ajax'          => true,
         'capabilities'  => '',
-        'services'      => [MOODLE_OFFICIAL_MOBILE_SERVICE],
     ],
     ];
