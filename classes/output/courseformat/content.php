@@ -34,8 +34,11 @@ use mod_forum\local\vaults\forum;
 use stdClass;
 
 require_once($CFG->dirroot . '/course/format/mintcampus/locallib.php');
-require_once($CFG->dirroot . '/local/course_explorer_service//learningpath_exporter.php');
-require_once($CFG->dirroot . '/local/course_explorer_service/classes/course_repository.php');
+// Optional dependency: local_course_explorer_service (learning paths). Only load it when installed.
+if (file_exists($CFG->dirroot . '/local/course_explorer_service/learningpath_exporter.php')) {
+    require_once($CFG->dirroot . '/local/course_explorer_service//learningpath_exporter.php');
+    require_once($CFG->dirroot . '/local/course_explorer_service/classes/course_repository.php');
+}
 
 
 /**
@@ -88,8 +91,11 @@ class content extends content_base {
         $course = $format->get_course();
         $this->courseformat = course_get_format($course);
         $currentsectionid = 0;
-        $courserepository = new \course_repository();
-        $metadata = $courserepository->get_course_metadata($course->id);
+        $metadata = [];
+        if (class_exists('\course_repository')) {
+            $courserepository = new \course_repository();
+            $metadata = $courserepository->get_course_metadata($course->id);
+        }
         // Image section
         $category = \core_course_category::get($course->category, IGNORE_MISSING, true);
         $islp = isset($metadata['islearningpath']) && $metadata['islearningpath'];

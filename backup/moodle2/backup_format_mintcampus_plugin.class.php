@@ -35,7 +35,26 @@ class backup_format_mintcampus_plugin extends backup_format_plugin {
         // Define the virtual plugin element with the condition to fulfill.
         $plugin = $this->get_plugin_element(null, '/course/format', 'mintcampus');
 
-        // Don't need to annotate ids nor files.
+        // Course image and course video are stored in course context file areas whose itemid is kept in
+        // the 'course_format_options' table (under the format name 'mintcampusformat', so core does not back it up).
+        $course = new backup_nested_element($this->get_recommended_name(), ['courseid'], ['imageitemid', 'videoitemid']);
+        $plugin->add_child($course);
+
+        $course->set_source_sql(
+            "SELECT c.id AS courseid,
+                    (SELECT o.value FROM {course_format_options} o
+                      WHERE o.courseid = c.id AND o.format = 'mintcampusformat' AND o.sectionid = 0
+                            AND o.name = 'mintcampuscourseimage_filemanager') AS imageitemid,
+                    (SELECT o.value FROM {course_format_options} o
+                      WHERE o.courseid = c.id AND o.format = 'mintcampusformat' AND o.sectionid = 0
+                            AND o.name = 'mintcampuscoursevideo_filemanager') AS videoitemid
+               FROM {course} c
+              WHERE c.id = ?",
+            [backup::VAR_COURSEID]
+        );
+        $course->annotate_files('format_mintcampus', 'mintcampuscourseimage_filearea', 'imageitemid');
+        $course->annotate_files('format_mintcampus', 'mintcampuscoursevideo_filearea', 'videoitemid');
+
         return $plugin;
     }
 

@@ -119,11 +119,11 @@ function format_mintcampus_section_completion_graphic($section, $course, $activi
     if (($course->enablecompletion)) {
         if ([$complete, $total] = format_mintcampus_section_activity_progress($section, $course)) {
             $percentage = round(($complete / $total) * 100);
-            if ($course->category == 5) {
+            if ($course->category == 5 && class_exists('\local_course_explorer_service\external\course_progress_handler')) {
                 global $USER;
-                $percentages = local_course_explorer_service\external\course_progress_handler::execute($course->id, $USER->mail);
+                $percentages = \local_course_explorer_service\external\course_progress_handler::execute($course->id, $USER->email);
                 if ($section) {
-                    $percentage = get_section_progress_by_num($percentages, $section->number);
+                    $percentage = get_section_progress_by_num($percentages, $section->section);
                 } else {
                     $percentage = $percentages['progress'];
                 }

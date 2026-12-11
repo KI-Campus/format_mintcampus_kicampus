@@ -46,7 +46,7 @@ class format_mintcampus_external extends external_api {
      */
     public static function get_activity_navigation_parameters() {
         return new external_function_parameters([
-            'cmid' => new external_value(PARAM_INT, 'The cmid of module view', VALUE_OPTIONAL),
+            'cmid' => new external_value(PARAM_INT, 'The cmid of module view', VALUE_DEFAULT, 0),
         ]);
     }
 
@@ -158,7 +158,6 @@ class format_mintcampus_external extends external_api {
         $sections = $modinfo->get_section_info_all();
 
         $coursecompletion = format_mintcampus_section_completion_graphic(false, $course);
-        $sections[$sectionnum]->number = $sectionnum;
         $sectioncompletion = format_mintcampus_section_completion_graphic($sections[$sectionnum], $course);
 
         $courserating = \html_writer::tag('i', '', ['id' => 'mintcampusrating', 'class' => 'fa fa-star-half-o fa-3', 'aria-hidden' => 'true']);
@@ -200,9 +199,9 @@ class format_mintcampus_external extends external_api {
     public static function get_activity_navigation_returns() {
         return new external_single_structure(
             [
-                'activityheader' => new external_value(PARAM_RAW, 'Activity header', true),
-                'activityfooter' => new external_value(PARAM_RAW, 'Activity footer', true),
-                'previouscm' => new external_value(PARAM_INT, 'Previous ', false, 0)],
+                'activityheader' => new external_value(PARAM_RAW, 'Activity header', VALUE_REQUIRED),
+                'activityfooter' => new external_value(PARAM_RAW, 'Activity footer', VALUE_REQUIRED),
+                'previouscm' => new external_value(PARAM_INT, 'Previous ', VALUE_DEFAULT, 0)],
             'notification message'
         );
     }
@@ -268,8 +267,8 @@ class format_mintcampus_external extends external_api {
     public static function add_rating_returns() {
         return new external_single_structure(
             [
-                'courseid' => new external_value(PARAM_RAW, 'Course rating body', true),
-                'rating' => new external_value(PARAM_RAW, 'Course rating body', true)],
+                'courseid' => new external_value(PARAM_RAW, 'Course rating body', VALUE_REQUIRED),
+                'rating' => new external_value(PARAM_RAW, 'Course rating body', VALUE_REQUIRED)],
             'notification message'
         );
     }
@@ -336,8 +335,8 @@ class format_mintcampus_external extends external_api {
     public static function add_comment_returns() {
         return new external_single_structure(
             [
-                'courseid' => new external_value(PARAM_RAW, 'Course rating body', true),
-                'submission' => new external_value(PARAM_RAW, 'Course rating body', true)],
+                'courseid' => new external_value(PARAM_RAW, 'Course rating body', VALUE_REQUIRED),
+                'submission' => new external_value(PARAM_RAW, 'Course rating body', VALUE_REQUIRED)],
             'notification message'
         );
     }
@@ -407,7 +406,7 @@ class format_mintcampus_external extends external_api {
     public static function get_rating_returns() {
         return new external_single_structure(
             [
-                'ratingprompt' => new external_value(PARAM_RAW, 'Course rating body', true)],
+                'ratingprompt' => new external_value(PARAM_RAW, 'Course rating body', VALUE_REQUIRED)],
             'notification message'
         );
     }
@@ -534,8 +533,8 @@ class format_mintcampus_external extends external_api {
     public static function set_activity_setting_returns() {
         return new external_single_structure(
             [
-                'id' => new external_value(PARAM_INT, 'toggle id', true),
-                'state' => new external_value(PARAM_BOOL, 'State', true)],
+                'id' => new external_value(PARAM_INT, 'toggle id', VALUE_REQUIRED),
+                'state' => new external_value(PARAM_BOOL, 'State', VALUE_REQUIRED)],
             'notification message'
         );
     }

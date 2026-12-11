@@ -91,7 +91,30 @@ class restore_format_mintcampus_plugin extends restore_format_plugin {
                 get_string('invalidcourseid', 'error')
             );
         } // From /course/view.php.
-        // No need to annotate anything here.
+
+        // Restore the course image / video: keep the itemid so the files map to it, and store it as the option value.
+        foreach (['image' => 'mintcampuscourseimage', 'video' => 'mintcampuscoursevideo'] as $key => $name) {
+            $field = $key . 'itemid';
+            if (empty($data->$field)) {
+                continue;
+            }
+            $itemid = (int)$data->$field;
+            $this->set_mapping($name, $itemid, $itemid, true);
+            $this->add_related_files('format_mintcampus', $name . '_filearea', $name, null, $itemid);
+
+            $conditions = [
+                'courseid' => $courseid,
+                'format' => 'mintcampusformat',
+                'sectionid' => 0,
+                'name' => $name . '_filemanager',
+            ];
+            if ($record = $DB->get_record('course_format_options', $conditions)) {
+                $DB->set_field('course_format_options', 'value', $itemid, ['id' => $record->id]);
+            } else {
+                $record = (object)($conditions + ['value' => $itemid]);
+                $DB->insert_record('course_format_options', $record);
+            }
+        }
     }
 
     protected function after_execute_structure() {
