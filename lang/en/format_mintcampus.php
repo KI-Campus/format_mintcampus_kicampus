@@ -72,76 +72,45 @@ $string['sectionbreakheading_help'] = 'Show this heading at the point this secti
 
 // Image container width.
 $string['imagecontainerwidth'] = 'Set the image container width';
-$string['imagecontainerwidth_help'] = 'Set the image container width to one of: 128, 192, 210, 256, 320, 384, 448, 512, 576, 640, 704 or 768';
-$string['defaultimagecontainerwidth'] = 'Default width of the image container';
-$string['defaultimagecontainerwidth_desc'] = 'The default width of the image container.';
 
 // Image container ratio.
 $string['imagecontainerratio'] = 'Set the image container ratio relative to the width';
-$string['imagecontainerratio_help'] = 'Set the image container ratio to one of: 3-2, 3-1, 3-3, 2-3, 1-3, 4-3 or 3-4.';
-$string['defaultimagecontainerratio'] = 'Default ratio of the image container relative to the width';
-$string['defaultimagecontainerratio_desc'] = 'The default ratio of the image container relative to the width.';
 
 // Image resize method.
 $string['scale'] = 'Scale';
 $string['crop'] = 'Crop';
-$string['imageresizemethod'] = 'Set the image resize method';
-$string['imageresizemethod_help'] = "Set the image resize method to: 'Scale' or 'Crop' when resizing the image to fit the container.";
-$string['defaultimageresizemethod'] = 'Default image resize method';
-$string['defaultimageresizemethod_desc'] = 'The default method of resizing the image to fit the container.';
 
 // Displayed image type.
 $string['original'] = 'Original';
 $string['webp'] = 'WebP';
-$string['defaultdisplayedimagefiletype'] = 'Displayed image type';
-$string['defaultdisplayedimagefiletype_desc'] = 'Set the displayed image type.';
 
 // Single page summary image.
 $string['off'] = 'Off';
 $string['centre'] = 'Centre';
 $string['left'] = 'Left';
 $string['right'] = 'Right';
-$string['singlepagesummaryimage'] = 'Show the mintcampus image in the section summary';
-$string['singlepagesummaryimage_help'] = "Show the mintcampus image for that section in the section summary when there is a summary in the section.";
-$string['defaultsinglepagesummaryimage'] = 'Show the mintcampus image in the section summary';
-$string['defaultsinglepagesummaryimage_desc'] = "Show the mintcampus image for that section in the section summary when there is a summary in the section.";
 
 // Course contents input
 $string['modulecontent_1'] = 'Course content 1';
 $string['modulecontent_2'] = 'Course content 2';
 $string['modulecontent_3'] = 'Course content 3';
-$string['modulecontents_help'] = 'Here you should input one of the course contents. 
-A content could be a course topic, module, or any other relevant information regarding the course. 
-The list of contents is later displayed in the module tile.';
 
 // Activity header
 $string['coursecompletionbar'] = 'Course completion';
 $string['sectioncompletionbar'] = 'Section completion';
-$string['captionnext'] = 'Next';
-$string['captionback'] = 'Back';
 
 // Modal.
 $string['popup'] = 'Use a popup';
-$string['popup_help'] = "Display the section in a popup instead of navigating to a single section page.";
-$string['defaultpopup'] = 'Use a popup';
-$string['defaultpopup_desc'] = "Default display the section in a popup instead of navigating to a single section page.";
 
 // Completion.
 $string['showcompletion'] = 'Show completion';
-$string['showcompletion_help'] = "Show the completion of the section on the mintcampus.";
-$string['defaultshowcompletion'] = 'Show completion';
-$string['defaultshowcompletion_desc'] = "Default show the completion of the section on the mintcampus.";
 
 
 // Other.
 $string['information'] = 'Information';
-$string['informationsettings'] = 'Information settings';
 $string['informationsettingsdesc'] = 'mintcampus format information';
-$string['informationchanges'] = 'Changes';
 $string['sectionchangecoursesettings'] = 'Change the number of sections in the course settings';
 $string['settings'] = 'Settings';
-$string['settingssettings'] = 'Settings settings';
-$string['settingssettingsdesc'] = 'mintcampus format settings';
 $string['startcourse'] = "Start Course";
 $string['continuecourse'] = "Continue Course";
 $string['coursecompleted'] = "Course Completed";
@@ -151,24 +120,13 @@ $string['versionalpha'] = 'Alpha version - Almost certainly contains bugs.  This
 $string['versionbeta'] = 'Beta version - Likely to contain bugs.  Ready for testing by administrators on a test server only.';
 $string['versionrc'] = 'Release candidate version - May contain bugs.  Check completely on a test server before considering on a production server.';
 $string['versionstable'] = 'Stable version - Could contain bugs.  Check on a test server before installing on your production server.';
-$string['videocourse'] = 'Video file';
 $string['mintcampuscoursevideo_filemanager_help'] = 'Video file for courseview';
 $string['mintcampuscoursevideo_filemanager'] = 'Video file';
 $string['mintcampuscourseimage_filemanager_help'] = 'Image file for courseview';
 $string['mintcampuscourseimage_filemanager'] = 'Image file';
-$string['courserating'] = 'Course rating';
-$string['courseratingquestion'] = 'How do you like this course?';
-$string['courseratingcomment'] = 'Leave a comment:';
-$string['placeholder'] = 'Write a comment here';
-$string['ratingsavesuccessheader'] = 'Course rating';
-$string['ratecourse'] = 'Course rating';
-$string['ratingsavesuccess'] = 'The course rating was successfully saved.';
-$string['close'] = 'Close';
 $string['noactivity'] = 'Please add activity to first section';
-$string['noforumpost'] = 'No post on the forum yet.';
 $string['nocoursesummary'] = 'Please add course summary.';
 $string['nosectionactivity'] = 'None, or only hidden activities';
-$string['hidefrommenu'] = 'Hide from menu';
 
 // Exception messages.
 $string['cannotconvertuploadedimagetodisplayedimage'] = 'Cannot convert uploaded image to displayed image - {$a}.  Please report error details and the information contained in the php.log file to developer.';
@@ -183,19 +141,3 @@ $string['reporterror'] = 'Please report error details and the information contai
 
 // Privacy.
 $string['privacy:nop'] = 'The mintcampus format stores lots of settings that pertain to its configuration.  None of the settings are related to a specific user.  It is your responsibilty to ensure that no user data is entered in any of the free text fields.  Setting a setting will result in that action being logged within the core Moodle logging system against the user whom changed it, this is outside of the formats control, please see the core logging system for privacy compliance for this.  When uploading images, you should avoid uploading images with embedded location data (EXIF GPS) included or other such personal data.  It would be possible to extract any location / personal data from the images.  Please examine the code carefully to be sure that it complies with your interpretation of your privacy laws.  I am not a lawyer and my analysis is based on my interpretation.  If you have any doubt then remove the format forthwith.';
-
-$string['privacy:metadata:ratings'] = 'The course rating a user gave.';
-$string['privacy:metadata:ratings:courseid'] = 'The course that was rated.';
-$string['privacy:metadata:ratings:userid'] = 'The user who rated the course.';
-$string['privacy:metadata:ratings:rating'] = 'The rating value.';
-$string['privacy:metadata:ratings:timemodified'] = 'When the rating was last changed.';
-$string['privacy:metadata:comments'] = 'The comment a user left with a course rating.';
-$string['privacy:metadata:comments:courseid'] = 'The course the comment belongs to.';
-$string['privacy:metadata:comments:userid'] = 'The user who wrote the comment.';
-$string['privacy:metadata:comments:submission'] = 'The text of the comment.';
-$string['privacy:metadata:comments:timemodified'] = 'When the comment was last changed.';
-$string['privacy:metadata:menuitem'] = 'Activities that a teacher hid from the course menu.';
-$string['privacy:metadata:menuitem:courseid'] = 'The course the setting belongs to.';
-$string['privacy:metadata:menuitem:userid'] = 'The user who changed the setting.';
-$string['privacy:metadata:menuitem:cmid'] = 'The activity that is hidden from the menu.';
-$string['privacy:metadata:menuitem:timemodified'] = 'When the setting was last changed.';

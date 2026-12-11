@@ -49,30 +49,8 @@
         line-height: 25px;
     }
 
-    #mintcampusrating {
-        font: normal normal normal 30px/1 FontAwesome;
-    }
-
-    #mintcampuscourserating {
-        justify-content: flex-end;
-        margin-bottom: 0.5rem;
-        color: darkgoldenrod;
-    }
-
-    .ratingtitle {
-        margin-right: 0.5rem;
-        font-weight: bold;
-        align-self: center;
-
-    }
-
 </style>
 <div class="container">
-    <div class="row">
-        <div id="mintcampuscourserating" data-id="{{courseid}}" class="col align-self-end" onclick="location.href='#';" style="cursor: pointer; display: none;">
-            <div class="ratingtitle">{{#str}} ratecourse, format_mintcampus {{/str}}</div><div>{{{courserating}}}</div>
-        </div>
-    </div>
     <div class="row justify-content-between" style="display: none;">
         <div class="col-sm-4">
             <div class="mintcampuscompletion">{{#str}} coursecompletionbar, format_mintcampus {{/str}}</div>

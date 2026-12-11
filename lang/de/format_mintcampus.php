@@ -56,74 +56,39 @@ $string['sectionimagealttext_help'] = 'This text will be set as the image alt at
 
 // Image container width.
 $string['imagecontainerwidth'] = 'Set the image container width';
-$string['imagecontainerwidth_help'] = 'Set the image container width to one of: 128, 192, 210, 256, 320, 384, 448, 512, 576, 640, 704 or 768';
-$string['defaultimagecontainerwidth'] = 'Default width of the image container';
-$string['defaultimagecontainerwidth_desc'] = 'The default width of the image container.';
 
 // Image container ratio.
 $string['imagecontainerratio'] = 'Set the image container ratio relative to the width';
-$string['imagecontainerratio_help'] = 'Set the image container ratio to one of: 3-2, 3-1, 3-3, 2-3, 1-3, 4-3 or 3-4.';
-$string['defaultimagecontainerratio'] = 'Default ratio of the image container relative to the width';
-$string['defaultimagecontainerratio_desc'] = 'The default ratio of the image container relative to the width.';
 
 // Image resize method.
 $string['scale'] = 'Scale';
 $string['crop'] = 'Crop';
-$string['imageresizemethod'] = 'Set the image resize method';
-$string['imageresizemethod_help'] = "Set the image resize method to: 'Scale' or 'Crop' when resizing the image to fit the container.";
-$string['defaultimageresizemethod'] = 'Default image resize method';
-$string['defaultimageresizemethod_desc'] = 'The default method of resizing the image to fit the container.';
 
 // Displayed image type.
 $string['original'] = 'Original';
 $string['webp'] = 'WebP';
-$string['defaultdisplayedimagefiletype'] = 'Displayed image type';
-$string['defaultdisplayedimagefiletype_desc'] = 'Set the displayed image type.';
 
 // Course contents input
 $string['modulecontent_1'] = 'Kursinhalt 1';
 $string['modulecontent_2'] = 'Kursinhalt 2';
 $string['modulecontent_3'] = 'Kursinhalt 3';
-$string['modulecontents_help'] = 'Hier sollten Sie einer der Kursinhalte eingeben. 
-Ein Inhalt kann ein Kursthema, ein Modul oder eine andere relevante Information über den Kurs sein. 
-Die Liste der Inhalte wird später in der Modulkachel angezeigt.';
 
 // Activity header
 $string['coursecompletionbar'] = 'Lernfortschritt Kurs';
 $string['sectioncompletionbar'] = 'Lernfortschritt Modul';
-$string['captionnext'] = 'Weiter';
-$string['captionback'] = 'Zurück';
 
 // Modal.
 $string['popup'] = 'Use a popup';
-$string['popup_help'] = "Display the section in a popup instead of navigating to a single section page.";
-$string['defaultpopup'] = 'Use a popup';
-$string['defaultpopup_desc'] = "Default display the section in a popup instead of navigating to a single section page.";
 
 // Other.
 $string['information'] = 'Information';
-$string['informationsettings'] = 'Information settings';
 $string['informationsettingsdesc'] = 'Mintcampus format information';
-$string['informationchanges'] = 'Changes';
 $string['sectionchangecoursesettings'] = 'Change the number of sections in the course settings';
 $string['settings'] = 'Settings';
-$string['settingssettings'] = 'Settings settings';
-$string['settingssettingsdesc'] = 'Mintcampus format settings';
 $string['startcourse'] = "Kurs starten";
 $string['continuecourse'] = "Kurs fortsetzen";
 $string['coursecompleted'] = "Kurs abgeschlossen";
 $string['love'] = 'love';
-$string['videocourse'] = 'Video file';
-$string['courserating'] = 'Bewertung';
-$string['courseratingquestion'] = 'Wie hat Dir dieser Kurs gefallen?';
-$string['courseratingcomment'] = 'Hinterlasse einen Kommentar:';
-$string['placeholder'] = 'Schreibe einen Kommentar hier';
-$string['ratingsavesuccessheader'] = 'Bewertung';
-$string['ratecourse'] = 'Bewertung';
-$string['ratingsavesuccess'] = 'Die Kursbewertung wurde erfolgreich gespeichert.';
-$string['close'] = 'Schließen';
 $string['noactivity'] = 'Bitte Aktivität für das erste Modul hinzufügen';
-$string['noforumpost'] = 'Noch kein Beitrag im Forum veröffentlicht.';
 $string['nocoursesummary'] = 'Bitte Kursbeschreibung hinzufügen.';
 $string['nosectionactivity'] = 'Keine, oder nur versteckte Aktivitäten';
-$string['hidefrommenu'] = 'Hide from menu';

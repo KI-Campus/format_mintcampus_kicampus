@@ -25,7 +25,6 @@
 defined('MOODLE_INTERNAL') || die;
 
 use format_mintcampus\admin_setting_information;
-use format_mintcampus\admin_setting_markdown;
 
 require_once($CFG->dirroot . '/course/format/mintcampus/lib.php'); // For format_mintcampus static constants.
 
@@ -47,16 +46,5 @@ if ($ADMIN->fulltree) {
 
     // Information.
     $page->add(new admin_setting_information('format_mintcampus/formatinformation', '', '', 401));
-
-    // Support.md.
-    $page->add(new admin_setting_markdown('format_mintcampus/formatsupport', '', '', 'Support.md'));
-
-    // Changes.md.
-    $page->add(new admin_setting_markdown(
-        'format_mintcampus/formatchanges',
-        get_string('informationchanges', 'format_mintcampus'),
-        '',
-        'Changes.md'
-    ));
 }
 $ADMIN->add('format_mintcampus', $page);

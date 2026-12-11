@@ -72,7 +72,7 @@
         <a class="flexaccordsectionwrapper flexaccordicon_link p-0"
            role="link"
            href="{{#sectionurl}}{{sectionurl}}{{/sectionurl}}{{^sectionurl}}#{{/sectionurl}}"
-        >   {{#lp}}{{{lp}}}{{/lp}}
+        >
             <div class="flexaccordsectionwrapperwrapper"><div class="sctilegraphic">
                 {{{scgraphic}}}
             </div>
@@ -83,8 +83,7 @@
                  class="flexaccordicon_title"
             >
                 <div id="flexaccordsectionname-{{number}}" class="icon_content">
-                    {{#lp}}<div class="title-part" style="display: none;">{{lpmodule}}</div>{{/lp}}
-                    {{^lp}}<div class="title-part" style="display: none;">{{#str}}module, format_mintcampus{{/str}} {{number}}</div>{{/lp}}
+                    <div class="title-part" style="display: none;">{{#str}}module, format_mintcampus{{/str}} {{number}}</div>
                     <div class="title-part title-part-main">{{{sectionname}}}</div>
                 </div>
             </div>

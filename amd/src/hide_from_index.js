@@ -20,7 +20,7 @@ define(['jquery','core/ajax',
          */
         const init = function (courseid) {
 
-            var pendingPromise = new Pending('format_mintcampus/activitysetting:init');
+            var pendingPromise = new Pending('format_mintcampus/hide_from_index:init');
 
             function waitForElm(selector) {
                 return new Promise(resolve => {
@@ -44,22 +44,6 @@ define(['jquery','core/ajax',
 
             waitForElm('#courseindex').then((elm) => {
                 $("div.courseindex-section[data-number='0']").first().hide();
-
-                //get data from database and set toggle for activities
-                Ajax.call([{
-                    methodname: 'format_mintcampus_get_activity_setting',
-                    args: {courseid: courseid}
-                }])[0].then(function (toggledata) {
-
-                    if(toggledata.length > 0 && toggledata[0]['cmid'] != 0){
-                        toggledata.forEach(data=>
-                            $("#courseindex-content").find("li[data-id='"+data['cmid']+"']").removeClass("d-flex").addClass("d-flex-noedit")
-                        );
-                    }
-
-                }).always(pendingPromise.resolve)
-                    .catch(Notification.exception);
-
             });
 
         };

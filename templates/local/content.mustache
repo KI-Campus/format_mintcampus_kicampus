@@ -231,8 +231,4 @@
 require(['format_mintcampus/local/content'], function(component) {
     component.init('{{uniqid}}-course-format', {}, {{sectionreturn}});
 });
-{{#editing}}
-    require(['format_mintcampus/activitysetting'], function(activitysetting){
-    activitysetting.init({{courseid}});});
-{{/editing}}
 {{/js}}

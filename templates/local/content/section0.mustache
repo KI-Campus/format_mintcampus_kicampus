@@ -144,20 +144,6 @@
         min-height: 250px;
     }
 
-    #mintcampusrating {
-        font: normal normal normal 30px/1 FontAwesome;
-    }
-
-    .ratingtitle {
-        margin-right: 0.5rem;
-        font-weight: bold;
-        align-self: center;
-    }
-
-    #mintcampuscourserating {
-        color: darkgoldenrod;
-    }
-
     .mintcampus_summary {
         max-height: 300px;
         overflow: hidden;
@@ -198,15 +184,6 @@
                 <div class="row justify-content-between">
                     <div class="col-9" style="margin: auto;">
                         {{{scgraphic}}}
-                    </div>
-                </div>
-
-                <div class="row">
-                    <div class="col-auto" id="mintcampuscourserating" data-id="{{courseid}}" onclick="location.href='#';"
-                         style="cursor: pointer; display: none;">
-                        <div class="ratingtitle">{{#str}} ratecourse, format_mintcampus {{/str}}</div>
-                        <div>{{{courserating}}}</div>
-
                     </div>
                 </div>
 
@@ -264,9 +241,6 @@
     require(['jquery'], function($) {
     $("#forumcontainer .forumpost .post-actions a:first-child").html('Forum post');
     });
-    require(['format_mintcampus/prompt'], function(prompt){
-    prompt.init();});
-
     require(['format_mintcampus/hide_from_index'], function(hide_from_index){
     hide_from_index.init({{courseid}});});
 {{/js}}

@@ -171,14 +171,33 @@ function xmldb_format_mintcampus_upgrade($oldversion = 0) {
     }
 
     if ($oldversion < 2026120200) {
-        // The rating, comment and menu item tables were only ever added to install.xml; create them if missing.
-        foreach (['format_mintcampus_ratings', 'format_mintcampus_comments', 'format_mintcampus_menuitem'] as $tablename) {
-            if (!$dbman->table_exists($tablename)) {
-                $dbman->install_one_table_from_xmldb_file(__DIR__ . '/install.xml', $tablename);
+        // Web service definitions changed; the version bump refreshes them.
+        upgrade_plugin_savepoint(true, 2026120200, 'format', 'mintcampus');
+    }
+
+    if ($oldversion < 2026120300) {
+        // The 'hide from menu' feature was removed.
+        $table = new xmldb_table('format_mintcampus_menuitem');
+        if ($dbman->table_exists($table)) {
+            $dbman->drop_table($table);
+        }
+        upgrade_plugin_savepoint(true, 2026120300, 'format', 'mintcampus');
+    }
+
+    if ($oldversion < 2026120400) {
+        // The rating and comment feature was removed (course ratings are provided by tool_courserating).
+        foreach (['format_mintcampus_ratings', 'format_mintcampus_comments'] as $tablename) {
+            $table = new xmldb_table($tablename);
+            if ($dbman->table_exists($table)) {
+                $dbman->drop_table($table);
             }
         }
-        // The web service definitions changed (access checks, mobile exposure); the version bump refreshes them.
-        upgrade_plugin_savepoint(true, 2026120200, 'format', 'mintcampus');
+        upgrade_plugin_savepoint(true, 2026120400, 'format', 'mintcampus');
+    }
+
+    if ($oldversion < 2026120500) {
+        // Cleanup release (CSS, language strings, templates): nothing to migrate, the upgrade purges the caches.
+        upgrade_plugin_savepoint(true, 2026120500, 'format', 'mintcampus');
     }
 
     // Automatic 'Purge all caches'....
